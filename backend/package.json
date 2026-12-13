@@ -6,7 +6,12 @@
   "scripts": {
     "test": "jest --runInBand",
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "clearMocks": true
   },
   "keywords": [],
   "author": "",
@@ -22,6 +27,7 @@
   },
   "devDependencies": {
     "jest": "^30.5.2",
+    "mongodb-memory-server": "^12.0.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2"
   }

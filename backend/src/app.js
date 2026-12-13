@@ -1,6 +1,10 @@
 const express = require('express');
 const cors = require('cors');
 
+const authRoutes = require('./routes/authRoutes')
+const eventRoutes = require('./routes/eventRoutes')
+const bookingRoutes = require('./routes/bookingRoutes');
+
 const app = express();
 
 app.use(cors());
@@ -12,5 +16,10 @@ app.get('/api/health', (req, res) => {
         message: 'Event Booking API is running'
     });
 });
+
+// Authentication routes
+app.use('/api/auth', authRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 module.exports = app;
